@@ -1,0 +1,52 @@
+{
+  "name": "@mcpnext/mail-auth",
+  "version": "0.1.0",
+  "description": "MCP server: Audit a domain's email authentication (SPF, DKIM, DMARC, BIMI, MTA-STS, TLS-RPT) and explain how to fix what fails.",
+  "mcpName": "io.github.playlikemen/mail-auth",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/playlikemen/mcpnext.git",
+    "directory": "servers/mail-auth"
+  },
+  "homepage": "https://github.com/playlikemen/mcpnext/tree/main/servers/mail-auth",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "mail-auth"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "mcpnext-mail-auth": "./dist/src/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/server.d.ts",
+      "default": "./dist/src/server.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "server.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dev:worker": "wrangler dev",
+    "deploy:worker": "wrangler deploy"
+  },
+  "dependencies": {
+    "@mcpnext/kit": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "@mcpnext/pkg-intel",
+  "version": "0.1.0",
+  "description": "MCP server: Judge whether to depend on a package across npm, PyPI, crates.io, Go and Maven: versions, deprecation, license, vulnerabilities, maintenance and typosquat risk.",
+  "mcpName": "io.github.playlikemen/pkg-intel",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/playlikemen/mcpnext.git",
+    "directory": "servers/pkg-intel"
+  },
+  "homepage": "https://github.com/playlikemen/mcpnext/tree/main/servers/pkg-intel",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "pkg-intel"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "mcpnext-pkg-intel": "./dist/src/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/server.d.ts",
+      "default": "./dist/src/server.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "server.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dev:worker": "wrangler dev",
+    "deploy:worker": "wrangler deploy"
+  },
+  "dependencies": {
+    "@mcpnext/kit": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

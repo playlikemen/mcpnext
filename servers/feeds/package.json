@@ -1,0 +1,53 @@
+{
+  "name": "@mcpnext/feeds",
+  "version": "0.1.0",
+  "description": "MCP server: Discover, read and filter RSS, Atom and JSON Feed sources from any website, and import or export OPML subscription lists.",
+  "mcpName": "io.github.playlikemen/feeds",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/playlikemen/mcpnext.git",
+    "directory": "servers/feeds"
+  },
+  "homepage": "https://github.com/playlikemen/mcpnext/tree/main/servers/feeds",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "feeds"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "mcpnext-feeds": "./dist/src/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/server.d.ts",
+      "default": "./dist/src/server.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "server.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dev:worker": "wrangler dev",
+    "deploy:worker": "wrangler deploy"
+  },
+  "dependencies": {
+    "@mcpnext/kit": "workspace:*",
+    "fast-xml-parser": "^5.12.1"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

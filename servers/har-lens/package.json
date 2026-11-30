@@ -1,0 +1,52 @@
+{
+  "name": "@mcpnext/har-lens",
+  "version": "0.1.0",
+  "description": "MCP server: Analyze HTTP Archive (HAR) files: slow and failed requests, waterfall summary, third-party weight, caching and security findings, with secrets redacted.",
+  "mcpName": "io.github.playlikemen/har-lens",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/playlikemen/mcpnext.git",
+    "directory": "servers/har-lens"
+  },
+  "homepage": "https://github.com/playlikemen/mcpnext/tree/main/servers/har-lens",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "har-lens"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "mcpnext-har-lens": "./dist/src/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/server.d.ts",
+      "default": "./dist/src/server.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "server.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dev:worker": "wrangler dev",
+    "deploy:worker": "wrangler deploy"
+  },
+  "dependencies": {
+    "@mcpnext/kit": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

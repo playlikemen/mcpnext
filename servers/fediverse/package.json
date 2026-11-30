@@ -1,0 +1,52 @@
+{
+  "name": "@mcpnext/fediverse",
+  "version": "0.1.0",
+  "description": "MCP server: Read and post on Mastodon and other servers that implement the Mastodon client API: timelines, search, posts, replies, polls, scheduling and notifications.",
+  "mcpName": "io.github.playlikemen/fediverse",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/playlikemen/mcpnext.git",
+    "directory": "servers/fediverse"
+  },
+  "homepage": "https://github.com/playlikemen/mcpnext/tree/main/servers/fediverse",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "fediverse"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "mcpnext-fediverse": "./dist/src/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/server.d.ts",
+      "default": "./dist/src/server.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "server.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dev:worker": "wrangler dev",
+    "deploy:worker": "wrangler deploy"
+  },
+  "dependencies": {
+    "@mcpnext/kit": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "@mcpnext/web-audit",
+  "version": "0.1.0",
+  "description": "MCP server: Review a URL's security posture: response headers, Content-Security-Policy, cookies, HSTS, redirects, security.txt and robots.txt.",
+  "mcpName": "io.github.playlikemen/web-audit",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/playlikemen/mcpnext.git",
+    "directory": "servers/web-audit"
+  },
+  "homepage": "https://github.com/playlikemen/mcpnext/tree/main/servers/web-audit",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "web-audit"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "mcpnext-web-audit": "./dist/src/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/server.d.ts",
+      "default": "./dist/src/server.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "server.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dev:worker": "wrangler dev",
+    "deploy:worker": "wrangler deploy"
+  },
+  "dependencies": {
+    "@mcpnext/kit": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

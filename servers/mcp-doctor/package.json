@@ -1,0 +1,53 @@
+{
+  "name": "@mcpnext/mcp-doctor",
+  "version": "0.1.0",
+  "description": "MCP server: Search the official MCP Registry, lint server.json files, probe remote MCP servers for protocol and auth problems, and review tool definitions and SKILL.md files.",
+  "mcpName": "io.github.playlikemen/mcp-doctor",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/playlikemen/mcpnext.git",
+    "directory": "servers/mcp-doctor"
+  },
+  "homepage": "https://github.com/playlikemen/mcpnext/tree/main/servers/mcp-doctor",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "mcp-doctor"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "mcpnext-mcp-doctor": "./dist/src/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/server.d.ts",
+      "default": "./dist/src/server.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "server.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dev:worker": "wrangler dev",
+    "deploy:worker": "wrangler deploy"
+  },
+  "dependencies": {
+    "@mcpnext/kit": "workspace:*",
+    "@modelcontextprotocol/client": "^2.4.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

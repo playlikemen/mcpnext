@@ -1,0 +1,52 @@
+{
+  "name": "@mcpnext/bluesky",
+  "version": "0.1.0",
+  "description": "MCP server: Read and post on Bluesky through the AT Protocol: timelines, search, threads, posts with images, replies, custom feeds and profiles.",
+  "mcpName": "io.github.playlikemen/bluesky",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/playlikemen/mcpnext.git",
+    "directory": "servers/bluesky"
+  },
+  "homepage": "https://github.com/playlikemen/mcpnext/tree/main/servers/bluesky",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "bluesky"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "mcpnext-bluesky": "./dist/src/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/server.d.ts",
+      "default": "./dist/src/server.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "server.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dev:worker": "wrangler dev",
+    "deploy:worker": "wrangler deploy"
+  },
+  "dependencies": {
+    "@mcpnext/kit": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

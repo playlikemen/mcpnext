@@ -1,0 +1,54 @@
+{
+  "name": "@mcpnext/sky",
+  "version": "0.1.0",
+  "description": "MCP server: Sun and moon rise and set, twilight, moon phases, planet positions, eclipses, satellite passes and space weather for any place and time.",
+  "mcpName": "io.github.playlikemen/sky",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/playlikemen/mcpnext.git",
+    "directory": "servers/sky"
+  },
+  "homepage": "https://github.com/playlikemen/mcpnext/tree/main/servers/sky",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "sky"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "mcpnext-sky": "./dist/src/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/server.d.ts",
+      "default": "./dist/src/server.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "server.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dev:worker": "wrangler dev",
+    "deploy:worker": "wrangler deploy"
+  },
+  "dependencies": {
+    "@mcpnext/kit": "workspace:*",
+    "astronomy-engine": "^2.1.19",
+    "satellite.js": "^7.2.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

@@ -1,0 +1,52 @@
+{
+  "name": "@mcpnext/hackernews",
+  "version": "0.1.0",
+  "description": "MCP server: Read Hacker News: front page, new and best stories, comment threads, user profiles and full-text search.",
+  "mcpName": "io.github.playlikemen/hackernews",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/playlikemen/mcpnext.git",
+    "directory": "servers/hackernews"
+  },
+  "homepage": "https://github.com/playlikemen/mcpnext/tree/main/servers/hackernews",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "hackernews"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "mcpnext-hackernews": "./dist/src/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/server.d.ts",
+      "default": "./dist/src/server.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "server.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dev:worker": "wrangler dev",
+    "deploy:worker": "wrangler deploy"
+  },
+  "dependencies": {
+    "@mcpnext/kit": "workspace:*"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
