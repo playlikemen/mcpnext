@@ -17,22 +17,23 @@ servers/mail-auth/skills/mcpnext-mail-auth/
 
 ```markdown
 ---
+
 name: mcpnext-mail-auth
 description: Audit a domain's email authentication (SPF, DKIM, DMARC, BIMI, MTA-STS) with the mail-auth MCP server and explain how to fix what fails. Use when the user asks why email lands in spam, wants to set up or check DMARC, or mentions SPF or DKIM records.
 license: MIT
 compatibility: Requires the mcpnext mail-auth MCP server to be connected.
 metadata:
-  server: mail-auth
+server: mail-auth
 ---
 ```
 
 Frontmatter rules from the specification:
 
-| Field | Rule |
-|---|---|
-| `name` | Required. 1 to 64 characters, lowercase letters, digits, and single hyphens. Must match the folder name. |
-| `description` | Required. Up to 1024 characters. Says what the skill does and when to use it. |
-| `license`, `compatibility`, `metadata`, `allowed-tools` | Optional. `allowed-tools` is experimental. |
+| Field                                                   | Rule                                                                                                     |
+| ------------------------------------------------------- | -------------------------------------------------------------------------------------------------------- |
+| `name`                                                  | Required. 1 to 64 characters, lowercase letters, digits, and single hyphens. Must match the folder name. |
+| `description`                                           | Required. Up to 1024 characters. Says what the skill does and when to use it.                            |
+| `license`, `compatibility`, `metadata`, `allowed-tools` | Optional. `allowed-tools` is experimental.                                                               |
 
 Writing rules for mcpnext skills:
 

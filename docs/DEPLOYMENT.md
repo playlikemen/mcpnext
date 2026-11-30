@@ -69,14 +69,25 @@ Each server is published to the official registry as `io.github.playlikemen/<nam
   "title": "Cron",
   "description": "Explain, validate, and schedule cron expressions across dialects.",
   "version": "1.0.0",
-  "repository": { "url": "https://github.com/playlikemen/mcpnext", "source": "github", "subfolder": "servers/cron" },
+  "repository": {
+    "url": "https://github.com/playlikemen/mcpnext",
+    "source": "github",
+    "subfolder": "servers/cron"
+  },
   "packages": [
-    { "registryType": "npm", "identifier": "@mcpnext/cron", "version": "1.0.0", "transport": { "type": "stdio" } },
-    { "registryType": "oci", "identifier": "ghcr.io/playlikemen/mcpnext:1.0.0", "transport": { "type": "streamable-http" } }
+    {
+      "registryType": "npm",
+      "identifier": "@mcpnext/cron",
+      "version": "1.0.0",
+      "transport": { "type": "stdio" }
+    },
+    {
+      "registryType": "oci",
+      "identifier": "ghcr.io/playlikemen/mcpnext:1.0.0",
+      "transport": { "type": "streamable-http" }
+    }
   ],
-  "remotes": [
-    { "type": "streamable-http", "url": "https://cron.example.com/mcp" }
-  ]
+  "remotes": [{ "type": "streamable-http", "url": "https://cron.example.com/mcp" }]
 }
 ```
 
@@ -93,13 +104,13 @@ Each server is published to the official registry as `io.github.playlikemen/<nam
 
 ## 6. Choosing a channel
 
-| You want | Use |
-|---|---|
-| A tool on your own machine | npm over stdio, or an MCPB bundle |
-| Your own always-on instance, lowest effort | Cloudflare Workers |
-| Several servers on your own infrastructure | Docker with the hub |
-| A local-class server (hardware, native tools) | npm over stdio, or its Docker tag |
-| To offer a server to other people | Workers or Docker with `oauth` inbound auth |
+| You want                                      | Use                                         |
+| --------------------------------------------- | ------------------------------------------- |
+| A tool on your own machine                    | npm over stdio, or an MCPB bundle           |
+| Your own always-on instance, lowest effort    | Cloudflare Workers                          |
+| Several servers on your own infrastructure    | Docker with the hub                         |
+| A local-class server (hardware, native tools) | npm over stdio, or its Docker tag           |
+| To offer a server to other people             | Workers or Docker with `oauth` inbound auth |
 
 ## 7. Operations
 

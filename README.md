@@ -10,13 +10,13 @@ Most MCP servers wrap the same dozen products. mcpnext focuses on the gaps: thin
 
 Every server is written once and delivered every way people want to run it.
 
-| Run it as | How |
-|---|---|
-| A local tool | `npx @mcpnext/<name>` over stdio |
-| Your own remote server | Deploy to Cloudflare Workers |
-| A container | One Docker image for any host |
-| A one-click install | MCPB bundle, or a Claude Code plugin |
-| A registry entry | Listed in the official MCP Registry |
+| Run it as              | How                                  |
+| ---------------------- | ------------------------------------ |
+| A local tool           | `npx @mcpnext/<name>` over stdio     |
+| Your own remote server | Deploy to Cloudflare Workers         |
+| A container            | One Docker image for any host        |
+| A one-click install    | MCPB bundle, or a Claude Code plugin |
+| A registry entry       | Listed in the official MCP Registry  |
 
 And every server supports the same access control, chosen by configuration:
 
@@ -30,17 +30,17 @@ Each server ships with a companion [agent skill](docs/SKILLS.md) that teaches an
 
 The launch set:
 
-| Server | Purpose |
-|---|---|
-| `mail-auth` | Audit SPF, DKIM, DMARC, BIMI, and MTA-STS for a domain |
-| `web-audit` | Review a URL's security headers, CSP, cookies, and redirects |
-| `pkg-intel` | Judge a package across npm, PyPI, crates.io, Go, and Maven |
-| `cron` | Explain, validate, convert, and schedule cron expressions |
-| `unicode` | Inspect text: code points, confusables, hidden characters |
-| `har-lens` | Analyze HTTP Archive files |
-| `sky` | Sun, moon, planets, satellite passes, space weather |
-| `bharat` | Indian reference data: IFSC, PIN codes, GSTIN, and more |
-| `mcp-doctor` | Search the MCP Registry and diagnose MCP servers |
+| Server       | Purpose                                                      |
+| ------------ | ------------------------------------------------------------ |
+| `mail-auth`  | Audit SPF, DKIM, DMARC, BIMI, and MTA-STS for a domain       |
+| `web-audit`  | Review a URL's security headers, CSP, cookies, and redirects |
+| `pkg-intel`  | Judge a package across npm, PyPI, crates.io, Go, and Maven   |
+| `cron`       | Explain, validate, convert, and schedule cron expressions    |
+| `unicode`    | Inspect text: code points, confusables, hidden characters    |
+| `har-lens`   | Analyze HTTP Archive files                                   |
+| `sky`        | Sun, moon, planets, satellite passes, space weather          |
+| `bharat`     | Indian reference data: IFSC, PIN codes, GSTIN, and more      |
+| `mcp-doctor` | Search the MCP Registry and diagnose MCP servers             |
 
 A further 34 servers are planned across developer tools, open data, science, and hardware, plus 24 social media servers built on official platform APIs. See the full lists:
 
@@ -49,16 +49,16 @@ A further 34 servers are planned across developer tools, open data, science, and
 
 ## Documentation
 
-| Document | Contents |
-|---|---|
+| Document                             | Contents                                                                                              |
+| ------------------------------------ | ----------------------------------------------------------------------------------------------------- |
 | [Architecture](docs/ARCHITECTURE.md) | Design decisions, repository layout, the shared kit, tool standard, testing, releases, security model |
-| [Auth](docs/AUTH.md) | Inbound access control and upstream credentials |
-| [Deployment](docs/DEPLOYMENT.md) | npm, Cloudflare Workers, Docker, the MCP Registry, one-click installs |
-| [Skills](docs/SKILLS.md) | Companion skills and how they reach agents |
-| [Catalog](docs/CATALOG.md) | Every planned server, with rationale and build order |
-| [Social](docs/SOCIAL.md) | Social platform servers, API access, and policy limits |
-| [Roadmap](docs/ROADMAP.md) | Phases and exit criteria |
-| [Research](docs/RESEARCH.md) | The verified facts the plan is built on, with sources |
+| [Auth](docs/AUTH.md)                 | Inbound access control and upstream credentials                                                       |
+| [Deployment](docs/DEPLOYMENT.md)     | npm, Cloudflare Workers, Docker, the MCP Registry, one-click installs                                 |
+| [Skills](docs/SKILLS.md)             | Companion skills and how they reach agents                                                            |
+| [Catalog](docs/CATALOG.md)           | Every planned server, with rationale and build order                                                  |
+| [Social](docs/SOCIAL.md)             | Social platform servers, API access, and policy limits                                                |
+| [Roadmap](docs/ROADMAP.md)           | Phases and exit criteria                                                                              |
+| [Research](docs/RESEARCH.md)         | The verified facts the plan is built on, with sources                                                 |
 
 ## Built on
 

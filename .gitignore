@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.wrangler/
+.turbo/
+*.log
+.env
+.env.*
+!.env.example
+.dev.vars
+*.mcpb
+.DS_Store

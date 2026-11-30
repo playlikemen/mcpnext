@@ -8,11 +8,11 @@ Source: [`modelcontextprotocol/modelcontextprotocol`](https://github.com/modelco
 
 Published revisions: `2024-11-05`, `2025-03-26`, `2025-06-18`, `2025-11-25`, `2026-07-28` (latest), plus a draft.
 
-| Revision | Changes that matter here |
-|---|---|
-| `2025-03-26` | Streamable HTTP introduced; HTTP+SSE transport deprecated. |
-| `2025-06-18` | Structured tool output. Servers classified as OAuth resource servers with protected resource metadata (RFC 9728). Clients must send resource indicators (RFC 8707). Elicitation. Resource links in results. `title` fields. JSON-RPC batching removed. |
-| `2025-11-25` | Client ID Metadata Documents recommended for client registration. Incremental scope consent through `WWW-Authenticate`. URL-mode elicitation. Icons. Tool naming guidance. Experimental tasks. Input validation failures are tool errors, not protocol errors. JSON Schema 2020-12 is the default dialect. |
+| Revision     | Changes that matter here                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| ------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `2025-03-26` | Streamable HTTP introduced; HTTP+SSE transport deprecated.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `2025-06-18` | Structured tool output. Servers classified as OAuth resource servers with protected resource metadata (RFC 9728). Clients must send resource indicators (RFC 8707). Elicitation. Resource links in results. `title` fields. JSON-RPC batching removed.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `2025-11-25` | Client ID Metadata Documents recommended for client registration. Incremental scope consent through `WWW-Authenticate`. URL-mode elicitation. Icons. Tool naming guidance. Experimental tasks. Input validation failures are tool errors, not protocol errors. JSON Schema 2020-12 is the default dialect.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 | `2026-07-28` | **Stateless protocol.** Sessions and the `Mcp-Session-Id` header removed. The `initialize` handshake removed; each request carries protocol version and client capabilities in `_meta`. New required `server/discover` method. The GET stream and resource subscriptions replaced by `subscriptions/listen`. Server-initiated requests replaced by the multi round-trip pattern: a result with `resultType: "input_required"` and a retry. SSE resumability removed. `ping` and `logging/setLevel` removed. Tasks moved to an extension. Roots, Sampling, and Logging deprecated. Dynamic Client Registration deprecated in favour of Client ID Metadata Documents. Tools should be listed in deterministic order. List results carry `ttlMs` and `cacheScope`. Streamable HTTP requests carry `Mcp-Method` and `Mcp-Name` headers. |
 
 Consequences for mcpnext: design for statelessness from the start, never depend on sessions, use the input-required flow for confirmations and account linking, and do not build on Roots, Sampling, or protocol logging.
@@ -21,13 +21,13 @@ Consequences for mcpnext: design for statelessness from the start, never depend 
 
 Source: [`modelcontextprotocol/typescript-sdk`](https://github.com/modelcontextprotocol/typescript-sdk) README and `docs/`, and npm.
 
-| Package | Version | Notes |
-|---|---|---|
-| `@modelcontextprotocol/server` | 2.4.0 | v2, stable line, implements `2026-07-28`. Node ≥ 20. Apache-2.0. |
-| `@modelcontextprotocol/client` | 2.4.0 | |
-| `@modelcontextprotocol/node` | 2.1.2 | Adapter for Node `http` |
-| `@modelcontextprotocol/hono`, `/express` | 2.0.2 | Framework helpers |
-| `@modelcontextprotocol/sdk` | 1.32.2 | v1, maintenance only: fixes for at least six months after the v2 release of 2026-07-27 |
+| Package                                  | Version | Notes                                                                                  |
+| ---------------------------------------- | ------- | -------------------------------------------------------------------------------------- |
+| `@modelcontextprotocol/server`           | 2.4.0   | v2, stable line, implements `2026-07-28`. Node ≥ 20. Apache-2.0.                       |
+| `@modelcontextprotocol/client`           | 2.4.0   |                                                                                        |
+| `@modelcontextprotocol/node`             | 2.1.2   | Adapter for Node `http`                                                                |
+| `@modelcontextprotocol/hono`, `/express` | 2.0.2   | Framework helpers                                                                      |
+| `@modelcontextprotocol/sdk`              | 1.32.2  | v1, maintenance only: fixes for at least six months after the v2 release of 2026-07-27 |
 
 Verified API facts:
 
@@ -44,16 +44,16 @@ Verified API facts:
 
 Source: the [`modelcontextprotocol`](https://github.com/modelcontextprotocol) GitHub organization.
 
-| Project | State | Relevance |
-|---|---|---|
-| `ext-skills` | Beta extension `io.modelcontextprotocol/skills`; SEP-2640 final, merged 2026-09-13 | Servers can publish skills as resources |
-| `ext-server-card` | Experimental, not an accepted extension | Static discovery document for remote servers; recommended location `GET <mcp-url>/server-card` |
-| `ext-tasks` | Extension | Long-running work; not needed initially |
-| `ext-apps` | Extension | Interactive UI from servers; out of scope for now |
-| `ext-auth` | Extension | Includes enterprise-managed authorization |
-| `conformance` | `@modelcontextprotocol/conformance` 0.1.16 | `npx @modelcontextprotocol/conformance server --url <url>` tests a server against the specification |
-| `inspector` | `@modelcontextprotocol/inspector` 2.17.0 | Manual testing |
-| `mcpb` | Manifest spec 0.3; `@anthropic-ai/mcpb` 2.1.2 | One-click desktop bundles with `user_config` prompts |
+| Project           | State                                                                              | Relevance                                                                                           |
+| ----------------- | ---------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| `ext-skills`      | Beta extension `io.modelcontextprotocol/skills`; SEP-2640 final, merged 2026-09-13 | Servers can publish skills as resources                                                             |
+| `ext-server-card` | Experimental, not an accepted extension                                            | Static discovery document for remote servers; recommended location `GET <mcp-url>/server-card`      |
+| `ext-tasks`       | Extension                                                                          | Long-running work; not needed initially                                                             |
+| `ext-apps`        | Extension                                                                          | Interactive UI from servers; out of scope for now                                                   |
+| `ext-auth`        | Extension                                                                          | Includes enterprise-managed authorization                                                           |
+| `conformance`     | `@modelcontextprotocol/conformance` 0.1.16                                         | `npx @modelcontextprotocol/conformance server --url <url>` tests a server against the specification |
+| `inspector`       | `@modelcontextprotocol/inspector` 2.17.0                                           | Manual testing                                                                                      |
+| `mcpb`            | Manifest spec 0.3; `@anthropic-ai/mcpb` 2.1.2                                      | One-click desktop bundles with `user_config` prompts                                                |
 
 ## MCP Registry
 
@@ -122,4 +122,4 @@ Official pages that could not be reached, so facts are from secondary sources: T
 - Which MCP clients already implement the `2026-07-28` revision, the skills extension, and Client ID Metadata Documents. The official client matrix should be read before Phase 2.
 - Whether `@cloudflare/workers-oauth-provider` can run outside Workers. The plan assumes it cannot.
 - Deeplink conventions for adding a server to specific editors.
-- Social platform facts marked *(reported)* in [SOCIAL.md](SOCIAL.md), and the exact wording of the LinkedIn automation clause, which needs a careful reading before that server is built.
+- Social platform facts marked _(reported)_ in [SOCIAL.md](SOCIAL.md), and the exact wording of the LinkedIn automation clause, which needs a careful reading before that server is built.

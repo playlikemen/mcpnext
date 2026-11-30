@@ -4,9 +4,9 @@ Status: **proposed.** Part of the [architecture plan](ARCHITECTURE.md).
 
 A server answers two independent questions. Mixing them up is the most common source of security bugs in remote MCP servers, so mcpnext keeps them in separate layers with separate configuration.
 
-| | Question | Configured by |
-|---|---|---|
-| **Inbound** | Who is allowed to call this MCP server? | `MCPNEXT_AUTH` |
+|              | Question                                                          | Configured by      |
+| ------------ | ----------------------------------------------------------------- | ------------------ |
+| **Inbound**  | Who is allowed to call this MCP server?                           | `MCPNEXT_AUTH`     |
 | **Upstream** | Which credential does the server use against the third-party API? | `MCPNEXT_UPSTREAM` |
 
 A token accepted on the inbound side is never forwarded upstream. The MCP security guidance calls that token passthrough and forbids it.
@@ -44,10 +44,10 @@ What the kit implements, using the SDK's `requireBearerAuth` and `oauthMetadataR
 
 The authorization server can be:
 
-| Option | When to use | Notes |
-|---|---|---|
-| **External identity provider** | Docker, any server, or Workers | Any provider that issues JWTs with an audience and publishes OAuth metadata. Configure issuer, audience, and JWKS URL. Works on every runtime. |
-| **Built-in, on Cloudflare** | Workers deployments that want no external dependency | `@cloudflare/workers-oauth-provider` with a KV namespace. Supports pre-registered clients, Client ID Metadata Documents, and Dynamic Client Registration (deprecated in the spec, kept for older clients). Sign-in is delegated to GitHub, Google, or the social platform the server wraps. |
+| Option                         | When to use                                          | Notes                                                                                                                                                                                                                                                                                       |
+| ------------------------------ | ---------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **External identity provider** | Docker, any server, or Workers                       | Any provider that issues JWTs with an audience and publishes OAuth metadata. Configure issuer, audience, and JWKS URL. Works on every runtime.                                                                                                                                              |
+| **Built-in, on Cloudflare**    | Workers deployments that want no external dependency | `@cloudflare/workers-oauth-provider` with a KV namespace. Supports pre-registered clients, Client ID Metadata Documents, and Dynamic Client Registration (deprecated in the spec, kept for older clients). Sign-in is delegated to GitHub, Google, or the social platform the server wraps. |
 
 The built-in option exists only on Workers. The MCP TypeScript SDK froze its own authorization-server helpers in v2 and recommends a dedicated identity provider, so Docker deployments use an external one.
 
@@ -97,13 +97,13 @@ sequenceDiagram
 
 ## Which combinations make sense
 
-| Deployment | Inbound | Upstream | Example |
-|---|---|---|---|
-| Local, any server | `none` (stdio) | `none` or `env` | `npx @mcpnext/cron` |
-| Public keyless utility | `none` + rate limit | `none` | Hosted `mail-auth` |
-| Personal remote instance | `key` | `env` | Your Mastodon account on your own Worker |
-| Team instance | `key` or `oauth` | `env` or `linked` | Shared `pkg-intel`; per-person social accounts |
-| Multi-user hosted | `oauth` | `linked` or `header` | A community-run Bluesky server |
+| Deployment               | Inbound             | Upstream             | Example                                        |
+| ------------------------ | ------------------- | -------------------- | ---------------------------------------------- |
+| Local, any server        | `none` (stdio)      | `none` or `env`      | `npx @mcpnext/cron`                            |
+| Public keyless utility   | `none` + rate limit | `none`               | Hosted `mail-auth`                             |
+| Personal remote instance | `key`               | `env`                | Your Mastodon account on your own Worker       |
+| Team instance            | `key` or `oauth`    | `env` or `linked`    | Shared `pkg-intel`; per-person social accounts |
+| Multi-user hosted        | `oauth`             | `linked` or `header` | A community-run Bluesky server                 |
 
 ## Scopes
 
@@ -117,17 +117,17 @@ A deployment in read-only mode never registers write or admin tools, regardless 
 
 ## Configuration reference (planned)
 
-| Variable | Purpose |
-|---|---|
-| `MCPNEXT_AUTH` | `none`, `key`, or `oauth` |
-| `MCPNEXT_API_KEYS` | Keys for `key` mode |
-| `MCPNEXT_OAUTH_ISSUER` | Authorization server issuer URL |
-| `MCPNEXT_OAUTH_AUDIENCE` | Expected audience; defaults to the server's public URL |
-| `MCPNEXT_OAUTH_JWKS_URL` | Override when not discoverable from the issuer |
-| `MCPNEXT_PUBLIC_URL` | The server's canonical URL, used in metadata and audience checks |
-| `MCPNEXT_ALLOWED_HOSTS`, `MCPNEXT_ALLOWED_ORIGINS` | Host and Origin allow-lists |
-| `MCPNEXT_UPSTREAM` | `none`, `env`, `header`, or `linked` |
-| `MCPNEXT_ENCRYPTION_KEY` | Encrypts stored upstream tokens |
-| `MCPNEXT_READ_ONLY` | `true` hides every write tool; default `true` over HTTP |
+| Variable                                           | Purpose                                                          |
+| -------------------------------------------------- | ---------------------------------------------------------------- |
+| `MCPNEXT_AUTH`                                     | `none`, `key`, or `oauth`                                        |
+| `MCPNEXT_API_KEYS`                                 | Keys for `key` mode                                              |
+| `MCPNEXT_OAUTH_ISSUER`                             | Authorization server issuer URL                                  |
+| `MCPNEXT_OAUTH_AUDIENCE`                           | Expected audience; defaults to the server's public URL           |
+| `MCPNEXT_OAUTH_JWKS_URL`                           | Override when not discoverable from the issuer                   |
+| `MCPNEXT_PUBLIC_URL`                               | The server's canonical URL, used in metadata and audience checks |
+| `MCPNEXT_ALLOWED_HOSTS`, `MCPNEXT_ALLOWED_ORIGINS` | Host and Origin allow-lists                                      |
+| `MCPNEXT_UPSTREAM`                                 | `none`, `env`, `header`, or `linked`                             |
+| `MCPNEXT_ENCRYPTION_KEY`                           | Encrypts stored upstream tokens                                  |
+| `MCPNEXT_READ_ONLY`                                | `true` hides every write tool; default `true` over HTTP          |
 
 Server-specific variables (API keys, client IDs) are declared in each server's config schema and documented in its README.

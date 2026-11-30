@@ -1,0 +1,58 @@
+{
+  "name": "@mcpnext/cron",
+  "version": "0.1.0",
+  "description": "MCP server: explain, validate, convert and schedule cron expressions across unix, Quartz, AWS EventBridge, GitHub Actions and Kubernetes.",
+  "mcpName": "io.github.playlikemen/cron",
+  "license": "MIT",
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/playlikemen/mcpnext.git",
+    "directory": "servers/cron"
+  },
+  "homepage": "https://github.com/playlikemen/mcpnext/tree/main/servers/cron",
+  "keywords": [
+    "mcp",
+    "mcp-server",
+    "cron",
+    "crontab",
+    "quartz",
+    "eventbridge",
+    "scheduling"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "bin": {
+    "mcpnext-cron": "./dist/src/bin.js"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/src/server.d.ts",
+      "default": "./dist/src/server.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "dist",
+    "skills",
+    "README.md",
+    "server.json"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "dev:worker": "wrangler dev",
+    "deploy:worker": "wrangler deploy"
+  },
+  "dependencies": {
+    "@mcpnext/kit": "workspace:*",
+    "croner": "^11.0.1",
+    "cronstrue": "^3.51.0"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}

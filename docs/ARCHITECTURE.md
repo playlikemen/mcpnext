@@ -14,19 +14,19 @@ Non-goals: building an MCP client, building a hosted SaaS with accounts and bill
 
 ## 2. Decisions
 
-| # | Decision | Choice | Why |
-|---|---|---|---|
-| D1 | Protocol target | MCP `2026-07-28`, with 2025-era clients served through the SDK's stateless legacy mode | `2026-07-28` removed sessions and the `initialize` handshake, which makes every server horizontally scalable with no shared state. The SDK serves both eras from one handler. |
-| D2 | SDK | `@modelcontextprotocol/server` v2 (2.4.x) | It is the stable line implementing `2026-07-28`. v1 (`@modelcontextprotocol/sdk`) is in maintenance. |
-| D3 | HTTP surface | `createMcpHandler(factory)`, a web-standard `fetch(Request) → Response` | One handler runs unchanged on Workers, Bun, Deno, and Node (through `@modelcontextprotocol/node`). No Durable Objects are needed. |
-| D4 | Language and runtime | TypeScript, ESM only, Node ≥ 22 | The SDK requires Node ≥ 20; Node 20 is past end of life, so 22 is the floor. |
-| D5 | Schemas | Zod v4 | The SDK accepts any Standard Schema library; Zod v4 is what its docs use and gives us one schema for validation, JSON Schema, and generated docs. |
-| D6 | Monorepo tooling | pnpm workspaces, Turborepo, tsdown, Biome, Vitest, Changesets | Standard, fast, and all work on Windows, macOS, and Linux. |
-| D7 | Shared code | One package, `@mcpnext/kit`, with subpath exports | A single dependency for server authors. Node-only code sits behind `@mcpnext/kit/node` so edge bundles stay clean. |
-| D8 | State | A small key-value interface with memory, file, and Cloudflare KV adapters | Most servers need none. The few that do (OAuth token storage, caches, rate limits) need only get/put/delete with TTL. |
-| D9 | Runtime classes | Every server declares `edge` or `local` | `edge` servers use only fetch, pure JS, or WASM and must build for Workers. `local` servers may use the filesystem, native binaries, or hardware, and ship as npm and Docker only. |
-| D10 | Generated metadata | `server.json`, tool reference docs, MCPB manifest, plugin manifest, and env var tables are generated from the server definition | One source of truth; CI fails if generated files are stale. |
-| D11 | License | MIT | Simple and conventional for MCP servers. The MCP SDK itself uses Apache-2.0 for new code; switching is easy before outside contributions arrive. |
+| #   | Decision             | Choice                                                                                                                          | Why                                                                                                                                                                                |
+| --- | -------------------- | ------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| D1  | Protocol target      | MCP `2026-07-28`, with 2025-era clients served through the SDK's stateless legacy mode                                          | `2026-07-28` removed sessions and the `initialize` handshake, which makes every server horizontally scalable with no shared state. The SDK serves both eras from one handler.      |
+| D2  | SDK                  | `@modelcontextprotocol/server` v2 (2.4.x)                                                                                       | It is the stable line implementing `2026-07-28`. v1 (`@modelcontextprotocol/sdk`) is in maintenance.                                                                               |
+| D3  | HTTP surface         | `createMcpHandler(factory)`, a web-standard `fetch(Request) → Response`                                                         | One handler runs unchanged on Workers, Bun, Deno, and Node (through `@modelcontextprotocol/node`). No Durable Objects are needed.                                                  |
+| D4  | Language and runtime | TypeScript, ESM only, Node ≥ 22                                                                                                 | The SDK requires Node ≥ 20; Node 20 is past end of life, so 22 is the floor.                                                                                                       |
+| D5  | Schemas              | Zod v4                                                                                                                          | The SDK accepts any Standard Schema library; Zod v4 is what its docs use and gives us one schema for validation, JSON Schema, and generated docs.                                  |
+| D6  | Monorepo tooling     | pnpm workspaces, Turborepo, tsdown, Biome, Vitest, Changesets                                                                   | Standard, fast, and all work on Windows, macOS, and Linux.                                                                                                                         |
+| D7  | Shared code          | One package, `@mcpnext/kit`, with subpath exports                                                                               | A single dependency for server authors. Node-only code sits behind `@mcpnext/kit/node` so edge bundles stay clean.                                                                 |
+| D8  | State                | A small key-value interface with memory, file, and Cloudflare KV adapters                                                       | Most servers need none. The few that do (OAuth token storage, caches, rate limits) need only get/put/delete with TTL.                                                              |
+| D9  | Runtime classes      | Every server declares `edge` or `local`                                                                                         | `edge` servers use only fetch, pure JS, or WASM and must build for Workers. `local` servers may use the filesystem, native binaries, or hardware, and ship as npm and Docker only. |
+| D10 | Generated metadata   | `server.json`, tool reference docs, MCPB manifest, plugin manifest, and env var tables are generated from the server definition | One source of truth; CI fails if generated files are stale.                                                                                                                        |
+| D11 | License              | MIT                                                                                                                             | Simple and conventional for MCP servers. The MCP SDK itself uses Apache-2.0 for new code; switching is easy before outside contributions arrive.                                   |
 
 ## 3. System overview
 
@@ -112,14 +112,14 @@ servers/<name>/
 
 `@mcpnext/kit` is the only thing a server author needs to learn. Its surface, by subpath:
 
-| Export | Purpose |
-|---|---|
-| `@mcpnext/kit` | `defineServer`, `defineTool`, result helpers, error types |
-| `@mcpnext/kit/auth` | Inbound auth strategies and upstream credential resolvers |
-| `@mcpnext/kit/http` | `safeFetch`, response cache, retry and backoff, rate limiter |
-| `@mcpnext/kit/store` | Key-value interface and adapters |
-| `@mcpnext/kit/workers` | `toWorker(definition)` |
-| `@mcpnext/kit/node` | `runStdio(definition)`, `serveHttp(definition)` |
+| Export                 | Purpose                                                          |
+| ---------------------- | ---------------------------------------------------------------- |
+| `@mcpnext/kit`         | `defineServer`, `defineTool`, result helpers, error types        |
+| `@mcpnext/kit/auth`    | Inbound auth strategies and upstream credential resolvers        |
+| `@mcpnext/kit/http`    | `safeFetch`, response cache, retry and backoff, rate limiter     |
+| `@mcpnext/kit/store`   | Key-value interface and adapters                                 |
+| `@mcpnext/kit/workers` | `toWorker(definition)`                                           |
+| `@mcpnext/kit/node`    | `runStdio(definition)`, `serveHttp(definition)`                  |
 | `@mcpnext/kit/testing` | In-process client harness, contract test suite, fixture recorder |
 
 ### Server definition (proposed shape)
@@ -142,10 +142,16 @@ export const nextRuns = defineTool({
   name: "next_runs",
   title: "Next run times",
   description: "List upcoming run times for a cron expression in a given timezone.",
-  input: z.object({ expression: z.string(), timezone: z.string().optional(), count: z.number().int().max(50).default(5) }),
+  input: z.object({
+    expression: z.string(),
+    timezone: z.string().optional(),
+    count: z.number().int().max(50).default(5),
+  }),
   output: z.object({ runs: z.array(z.string()) }),
   annotations: { readOnlyHint: true, idempotentHint: true, openWorldHint: false },
-  handler: async (input, ctx) => { /* ... */ },
+  handler: async (input, ctx) => {
+    /* ... */
+  },
 });
 ```
 
@@ -155,14 +161,14 @@ The kit turns a definition into an SDK `McpServer` inside the per-request factor
 
 Every tool handler receives the same `ctx` on every channel:
 
-| Field | Meaning |
-|---|---|
-| `ctx.config` | Parsed, validated configuration from environment variables or Worker bindings |
-| `ctx.caller` | Who is calling: `undefined` on stdio, otherwise the verified identity and scopes |
-| `ctx.upstream` | The credential for the upstream API, already resolved for this caller |
-| `ctx.fetch` | `safeFetch` bound to this server's limits |
-| `ctx.store` | Key-value store, namespaced to the server |
-| `ctx.signal` | Abort signal for cancellation |
+| Field                  | Meaning                                                                                                              |
+| ---------------------- | -------------------------------------------------------------------------------------------------------------------- |
+| `ctx.config`           | Parsed, validated configuration from environment variables or Worker bindings                                        |
+| `ctx.caller`           | Who is calling: `undefined` on stdio, otherwise the verified identity and scopes                                     |
+| `ctx.upstream`         | The credential for the upstream API, already resolved for this caller                                                |
+| `ctx.fetch`            | `safeFetch` bound to this server's limits                                                                            |
+| `ctx.store`            | Key-value store, namespaced to the server                                                                            |
+| `ctx.signal`           | Abort signal for cancellation                                                                                        |
 | `ctx.confirm(message)` | Asks the user to confirm a destructive action, using the protocol's input-required flow where the client supports it |
 
 ### Safe fetch
@@ -207,9 +213,9 @@ These rules are enforced by the contract test suite, so they are requirements, n
 
 Two separate questions, answered independently. Full design in [AUTH.md](AUTH.md).
 
-| Question | Options |
-|---|---|
-| **Inbound:** who may call this server? | `none`, `key` (static bearer keys), `oauth` (OAuth 2.1 resource server with an external or built-in authorization server) |
+| Question                                                    | Options                                                                                                                                                                   |
+| ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Inbound:** who may call this server?                      | `none`, `key` (static bearer keys), `oauth` (OAuth 2.1 resource server with an external or built-in authorization server)                                                 |
 | **Upstream:** whose credential reaches the third-party API? | `none`, `env` (one operator-level credential), `header` (the caller supplies their own per request), `linked` (per-user OAuth with the platform, tokens stored encrypted) |
 
 stdio always has inbound `none`, because the operating system process boundary is the trust boundary.
@@ -218,14 +224,14 @@ stdio always has inbound `none`, because the operating system process boundary i
 
 Details and exact commands in [DEPLOYMENT.md](DEPLOYMENT.md).
 
-| Channel | Artifact | Transport | Classes |
-|---|---|---|---|
-| npm | `@mcpnext/<name>` | stdio, or `--http` | edge, local |
-| Cloudflare Workers | per-server Worker, or the hub | Streamable HTTP | edge |
-| Docker | `ghcr.io/playlikemen/mcpnext` | Streamable HTTP | edge, local |
-| MCP Registry | `io.github.playlikemen/<name>` | lists the npm package, the OCI image, and any public remote URL | all |
-| MCPB bundle | `.mcpb` on GitHub Releases | stdio, one-click install in desktop hosts | all |
-| Claude Code plugin | marketplace entry | bundles the skill and the server config | all |
+| Channel            | Artifact                       | Transport                                                       | Classes     |
+| ------------------ | ------------------------------ | --------------------------------------------------------------- | ----------- |
+| npm                | `@mcpnext/<name>`              | stdio, or `--http`                                              | edge, local |
+| Cloudflare Workers | per-server Worker, or the hub  | Streamable HTTP                                                 | edge        |
+| Docker             | `ghcr.io/playlikemen/mcpnext`  | Streamable HTTP                                                 | edge, local |
+| MCP Registry       | `io.github.playlikemen/<name>` | lists the npm package, the OCI image, and any public remote URL | all         |
+| MCPB bundle        | `.mcpb` on GitHub Releases     | stdio, one-click install in desktop hosts                       | all         |
+| Claude Code plugin | marketplace entry              | bundles the skill and the server config                         | all         |
 
 ### The hub
 
@@ -244,15 +250,15 @@ Each server ships one skill, `mcpnext-<name>`, following the Agent Skills specif
 
 ## 10. Testing
 
-| Layer | What it checks | Runs |
-|---|---|---|
-| Unit | Tool logic and upstream clients against recorded fixtures. No live network. | every PR |
-| Contract | Every server, automatically: the tool design standard in section 6, config schema, read-only mode, generated files up to date | every PR |
-| Protocol | In-process MCP client drives `handler.fetch` in both protocol eras; the official conformance suite runs against the HTTP server | every PR |
-| Edge | The Worker bundle builds and answers `tools/list` inside workerd | every PR, edge class |
-| Auth | Key and OAuth gates: missing, malformed, expired, wrong audience, insufficient scope | every PR |
-| Canary | A small set of live calls per server against real upstream APIs, to detect upstream drift | nightly, non-blocking |
-| Skill | `SKILL.md` frontmatter validates; every tool the skill names exists | every PR |
+| Layer    | What it checks                                                                                                                  | Runs                  |
+| -------- | ------------------------------------------------------------------------------------------------------------------------------- | --------------------- |
+| Unit     | Tool logic and upstream clients against recorded fixtures. No live network.                                                     | every PR              |
+| Contract | Every server, automatically: the tool design standard in section 6, config schema, read-only mode, generated files up to date   | every PR              |
+| Protocol | In-process MCP client drives `handler.fetch` in both protocol eras; the official conformance suite runs against the HTTP server | every PR              |
+| Edge     | The Worker bundle builds and answers `tools/list` inside workerd                                                                | every PR, edge class  |
+| Auth     | Key and OAuth gates: missing, malformed, expired, wrong audience, insufficient scope                                            | every PR              |
+| Canary   | A small set of live calls per server against real upstream APIs, to detect upstream drift                                       | nightly, non-blocking |
+| Skill    | `SKILL.md` frontmatter validates; every tool the skill names exists                                                             | every PR              |
 
 Coverage floor is 80% per package.
 
@@ -276,16 +282,16 @@ flowchart LR
 
 ## 12. Security model
 
-| Threat | Mitigation |
-|---|---|
-| SSRF through URL-taking tools | `safeFetch` address filtering on every hop; no raw `fetch` in server code (lint rule) |
-| DNS rebinding against local HTTP servers | Host and Origin validation in front of the handler; local HTTP binds to loopback |
-| Prompt injection through fetched content | Untrusted-content delimiting; write tools off by default; confirmation on destructive tools |
-| Token passthrough and confused deputy | Inbound tokens are validated for this server's audience and never forwarded upstream; upstream tokens are separate credentials |
-| Credential leakage | Secrets only from environment or bindings; redaction in logs and errors; encrypted at rest in the store |
-| Abuse of public endpoints | Per-caller and per-IP rate limits; response caps; hosted demo limited to keyless read-only servers |
-| Supply chain | Pinned dependencies, provenance on publish, minimal dependency count per server, dependency review in CI |
-| Platform terms of service | Official APIs only; per-platform restrictions documented and enforced in tool behaviour |
+| Threat                                   | Mitigation                                                                                                                     |
+| ---------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------ |
+| SSRF through URL-taking tools            | `safeFetch` address filtering on every hop; no raw `fetch` in server code (lint rule)                                          |
+| DNS rebinding against local HTTP servers | Host and Origin validation in front of the handler; local HTTP binds to loopback                                               |
+| Prompt injection through fetched content | Untrusted-content delimiting; write tools off by default; confirmation on destructive tools                                    |
+| Token passthrough and confused deputy    | Inbound tokens are validated for this server's audience and never forwarded upstream; upstream tokens are separate credentials |
+| Credential leakage                       | Secrets only from environment or bindings; redaction in logs and errors; encrypted at rest in the store                        |
+| Abuse of public endpoints                | Per-caller and per-IP rate limits; response caps; hosted demo limited to keyless read-only servers                             |
+| Supply chain                             | Pinned dependencies, provenance on publish, minimal dependency count per server, dependency review in CI                       |
+| Platform terms of service                | Official APIs only; per-platform restrictions documented and enforced in tool behaviour                                        |
 
 Reporting process and supported versions are in [SECURITY.md](../SECURITY.md).
 
