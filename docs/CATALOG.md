@@ -109,4 +109,4 @@ These areas already have strong, often vendor-maintained servers. Adding another
 | 2 | 13 | Breadth across developer tools and open data |
 | 3 | 18 | Depth and niche domains |
 | 4 | 3 | Hardware and local systems |
-| Social | see [SOCIAL.md](SOCIAL.md) | One server per platform with an official API |
+| Social | 24 | One server per platform with a usable official API; see [SOCIAL.md](SOCIAL.md) |

@@ -100,6 +100,20 @@ Selected registry counts: `dns` 92, `whois` 26, `dmarc` 9, `cron` 69 (mostly sch
 
 GitHub results where the search completed: Wayback (top result 3 stars), QR codes (6), MusicBrainz (4), Open Food Facts (24), Modbus (4), Indian Railways (12, unofficial data); no results for OPML, WCAG contrast, Unicode, MiniZinc or SAT, OctoPrint or Klipper, IFSC or PIN code, HAR files, satellite tracking.
 
+## Social platforms
+
+Each platform's developer documentation, pricing, and terms were read on 2026-11-30; the results and their confidence levels are in [SOCIAL.md](SOCIAL.md). Findings that shaped the plan:
+
+- Many vendors now publish their own MCP servers (X, WhatsApp Business, Slack, LINE, Teams, WordPress, Hashnode, Product Hunt, Vimeo, Yelp, and every major scheduling tool), so mcpnext does not duplicate them.
+- X has no free API tier; access is pay-per-use.
+- Strava's API policy, effective 2026-06-01, forbids third parties from operating an MCP server.
+- Reddit is reported to be closing its public Data API by March 2027. This comes from press coverage; Reddit's own pages could not be reached.
+- Several platforms forbid passing API content to AI models at all (Spotify, SoundCloud, Letterboxd), which rules out an MCP server.
+- LinkedIn's API terms prohibit using the API to automate posting, which constrains what a LinkedIn server may offer.
+- The open networks (Mastodon-compatible fediverse, Bluesky, Telegram bots, DEV) allow personal tokens or OAuth without pre-registering an app, and have no strong existing MCP servers.
+
+Official pages that could not be reached, so facts are from secondary sources: TikTok, Twitch, Reddit, Stack Exchange, Letterboxd, Behance, Bilibili, Xiaohongshu.
+
 ## Not verified
 
 - Whether the `@mcpnext` npm scope is available.
@@ -108,4 +122,4 @@ GitHub results where the search completed: Wayback (top result 3 stars), QR code
 - Which MCP clients already implement the `2026-07-28` revision, the skills extension, and Client ID Metadata Documents. The official client matrix should be read before Phase 2.
 - Whether `@cloudflare/workers-oauth-provider` can run outside Workers. The plan assumes it cannot.
 - Deeplink conventions for adding a server to specific editors.
-- The details of each social platform's API terms, which are tracked in [SOCIAL.md](SOCIAL.md).
+- Social platform facts marked *(reported)* in [SOCIAL.md](SOCIAL.md), and the exact wording of the LinkedIn automation clause, which needs a careful reading before that server is built.

@@ -42,7 +42,7 @@ The launch set:
 | `bharat` | Indian reference data: IFSC, PIN codes, GSTIN, and more |
 | `mcp-doctor` | Search the MCP Registry and diagnose MCP servers |
 
-More than thirty further servers are planned across developer tools, open data, science, and hardware, plus a family of social media servers. See the full lists:
+A further 34 servers are planned across developer tools, open data, science, and hardware, plus 24 social media servers built on official platform APIs. See the full lists:
 
 - **[Server catalog](docs/CATALOG.md)**
 - **[Social media servers](docs/SOCIAL.md)**
